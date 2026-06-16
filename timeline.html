@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <!-- CUSTOMIZE: Change the title -->
+    <title>Our Journey 💫</title>
+    <!-- CUSTOMIZE: Change favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./timeline.css">
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="hbd.mp3" type="audio/mpeg">
+    </audio>
+    <div class="music-toggle" id="musicToggle" title="Toggle Music">
+        <span class="music-icon">🎵</span>
+    </div>
+    <a href="wishes.html" class="back-btn" title="Go Back">←</a>
+
+    <!-- CUSTOMIZE: Change the title and subtitle -->
+    <h1 class="page-title">Our Journey Together 💫</h1>
+    <p class="page-subtitle">From Strangers to Best Friends</p>
+
+    <div class="timeline">
+        <!-- CUSTOMIZE: Add your timeline events here -->
+        <!-- Copy and paste timeline-item blocks for more events -->
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-emoji">💬</div>
+                <!-- CUSTOMIZE: Change date -->
+                <div class="timeline-date">January 1, 2023</div>
+                <!-- CUSTOMIZE: Change title -->
+                <div class="timeline-title">First Meeting</div>
+                <!-- CUSTOMIZE: Change description -->
+                <div class="timeline-desc">The day we first met! Little did we know this would be the start of an amazing journey.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-emoji">🤝</div>
+                <div class="timeline-date">March 15, 2023</div>
+                <div class="timeline-title">Becoming Friends</div>
+                <div class="timeline-desc">The friendship started feeling more real! We began spending more time together.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-emoji">😊</div>
+                <div class="timeline-date">June 20, 2023</div>
+                <div class="timeline-title">First Adventure</div>
+                <div class="timeline-desc">Our first adventure together! An unforgettable experience that brought us closer.</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-emoji">⚡</div>
+                <div class="timeline-date">Through The Journey</div>
+                <div class="timeline-title">Ups and Downs</div>
+                <div class="timeline-desc">We've had our moments, but we always found our way back. That's what real friendship is about!</div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-emoji">🎂</div>
+                <!-- CUSTOMIZE: Change to their birthday date -->
+                <div class="timeline-date">January 25, 2025</div>
+                <div class="timeline-title">Your Birthday!</div>
+                <!-- CUSTOMIZE: Update the message -->
+                <div class="timeline-desc">And here we are, celebrating YOU! Another year of our amazing friendship... 💖</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Friendship Receipt - CUSTOMIZE all values -->
+    <div class="receipt-container">
+        <div class="receipt-header">
+            <div class="receipt-title">🧾 FRIENDSHIP RECEIPT</div>
+            <!-- CUSTOMIZE: Change subtitle -->
+            <div class="receipt-subtitle">Best Friends Inc.</div>
+        </div>
+        <div class="receipt-row">
+            <span class="receipt-label">Years of Friendship:</span>
+            <!-- CUSTOMIZE: Update value -->
+            <span class="receipt-value">2+ years</span>
+        </div>
+        <div class="receipt-row">
+            <span class="receipt-label">First Meeting:</span>
+            <!-- CUSTOMIZE: Update date -->
+            <span class="receipt-value">Jan 1, 2023</span>
+        </div>
+        <div class="receipt-row">
+            <span class="receipt-label">Adventures Together:</span>
+            <span class="receipt-value">Many 📍</span>
+        </div>
+        <div class="receipt-row">
+            <span class="receipt-label">Laughs Shared:</span>
+            <span class="receipt-value">Countless 😄</span>
+        </div>
+        <div class="receipt-row">
+            <span class="receipt-label">Inside Jokes:</span>
+            <span class="receipt-value">Too many!</span>
+        </div>
+        <div class="receipt-row">
+            <span class="receipt-label">Memories Made:</span>
+            <span class="receipt-value">∞ Infinite</span>
+        </div>
+        <div class="receipt-total">
+            <strong>TOTAL FRIENDSHIP VALUE: PRICELESS 💖</strong>
+        </div>
+        <div class="receipt-footer">
+            Thank you for being an amazing friend!<br>
+            <!-- CUSTOMIZE: Change your name -->
+            - [YOUR NAME] 💖
+        </div>
+    </div>
+
+    <button class="next-btn" onclick="goToMemories()">View Our Memories 📸</button>
+
+    <script>
+        // Music Control
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const musicIcon = musicToggle.querySelector('.music-icon');
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicToggle.classList.add('playing');
+                musicIcon.textContent = '🎵';
+                localStorage.setItem('musicPlaying', 'true');
+            } else {
+                bgMusic.pause();
+                musicToggle.classList.remove('playing');
+                musicIcon.textContent = '🔇';
+                localStorage.setItem('musicPlaying', 'false');
+            }
+        }
+
+        musicToggle.addEventListener('click', toggleMusic);
+
+        if (localStorage.getItem('musicPlaying') === 'true') {
+            bgMusic.play().then(() => {
+                musicToggle.classList.add('playing');
+                musicIcon.textContent = '🎵';
+            }).catch(() => {
+                musicIcon.textContent = '🔇';
+            });
+        }
+
+        // Timeline animation on scroll
+        const timelineItems = document.querySelectorAll('.timeline-item');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.3 });
+
+        timelineItems.forEach(item => observer.observe(item));
+
+        // Initial animation for visible items
+        setTimeout(() => {
+            timelineItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.classList.add('visible');
+                }, index * 200);
+            });
+        }, 500);
+
+        // Navigation
+        function goToMemories() {
+            gsap.to('body', {
+                opacity: 0,
+                duration: 0.8,
+                onComplete: () => {
+                    window.location.href = 'memories.html';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
